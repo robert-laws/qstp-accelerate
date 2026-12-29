@@ -1,0 +1,42 @@
+{
+  "description": "Fictional university website. All URLs, excerpts and policies are synthetic.",
+  "reference": {
+    "title": "Approved fall 2027 admissions calendar",
+    "url": "https://university.example/calendar",
+    "text": "For fall 2027 entry, first-year undergraduate applications close on 15 March 2027. This date applies only to admission. Scholarship applications have a separate deadline of 1 March 2027.",
+    "deadline": "2027-03-15",
+    "required_on": "First-year application instructions and checklists for fall 2027"
+  },
+  "pages": [
+    {
+      "id": "A",
+      "title": "How to apply",
+      "url": "https://university.example/apply",
+      "text": "First-year students seeking admission for fall 2027 must submit their application by March 15, 2027."
+    },
+    {
+      "id": "B",
+      "title": "Engineering admissions",
+      "url": "https://university.example/engineering/admissions",
+      "text": "Applying to Engineering as a first-year student for fall 2027? Submit your application by the first of March 2027."
+    },
+    {
+      "id": "C",
+      "title": "الأسئلة الشائعة حول القبول",
+      "url": "https://university.example/ar/admissions/faq",
+      "text": "آخر موعد لتقديم طلبات القبول في السنة الأولى من مرحلة البكالوريوس لفصل الخريف ٢٠٢٧ هو ١ مارس ٢٠٢٧."
+    },
+    {
+      "id": "D",
+      "title": "First-year application checklist",
+      "url": "https://university.example/admissions/checklist",
+      "text": "To apply for first-year admission in fall 2027, complete the application form and upload your official transcript."
+    },
+    {
+      "id": "E",
+      "title": "Funding for new students",
+      "url": "https://university.example/funding",
+      "text": "First-year students entering in fall 2027 must submit their scholarship applications by 1 March 2027."
+    }
+  ]
+}

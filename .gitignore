@@ -1,0 +1,52 @@
+# Public repository. New paths are private by default.
+*
+!/.gitignore
+!/README.md
+!/requirements.txt
+
+# Streamlit source, the fictional example and tests.
+!/mvp/
+!/mvp/**/
+!/mvp/**/*.py
+!/mvp/admissions-demo.json
+!/tests/
+!/tests/**/
+!/tests/**/*.py
+
+# GitHub Pages. Only reviewed public assets belong in docs/assets.
+!/docs/
+!/docs/**/
+!/docs/index.html
+!/docs/.nojekyll
+!/docs/**/*.css
+!/docs/**/*.js
+!/docs/assets/**/*.png
+!/docs/assets/**/*.jpg
+!/docs/assets/**/*.jpeg
+!/docs/assets/**/*.webp
+!/docs/assets/**/*.svg
+!/docs/assets/**/*.ico
+!/docs/assets/**/*.woff2
+
+# Additional safeguards inside allowed directories.
+**/.*/
+**/.env*
+**/.streamlit/
+**/__pycache__/
+**/venv/
+**/env/
+**/node_modules/
+**/dist/
+**/build/
+**/private/
+**/local/
+**/evidence/
+**/exports/
+**/reports/
+**/uploads/
+**/secrets.*
+**/credentials.*
+**/*_secrets.py
+**/*.local.*
+**/*.pem
+**/*.key
