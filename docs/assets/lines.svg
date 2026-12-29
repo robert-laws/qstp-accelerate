@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 900 720" fill="none" stroke="#68b9ae" stroke-width="1">
+  <defs>
+    <g id="fan">
+      <path id="curve" d="M-200 396C115 65 195 704 476 388S729 -95 1150 168"/>
+      <use xlink:href="#curve" transform="rotate(1 242 350) translate(0 6)"/>
+      <use xlink:href="#curve" transform="rotate(2 242 350) translate(0 12)"/>
+      <use xlink:href="#curve" transform="rotate(3 242 350) translate(0 18)"/>
+      <use xlink:href="#curve" transform="rotate(4 242 350) translate(0 24)"/>
+      <use xlink:href="#curve" transform="rotate(5 242 350) translate(0 30)"/>
+    </g>
+  </defs>
+  <use xlink:href="#fan"/>
+  <use xlink:href="#fan" transform="rotate(6 242 350) translate(0 36)"/>
+  <use xlink:href="#fan" transform="rotate(12 242 350) translate(0 72)"/>
+  <use xlink:href="#fan" transform="rotate(18 242 350) translate(0 108)"/>
+  <use xlink:href="#fan" transform="rotate(24 242 350) translate(0 144)"/>
+  <use xlink:href="#fan" transform="rotate(30 242 350) translate(0 180)"/>
+  <use xlink:href="#fan" transform="rotate(36 242 350) translate(0 216)"/>
+</svg>

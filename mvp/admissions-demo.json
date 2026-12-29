@@ -5,7 +5,9 @@
     "url": "https://university.example/calendar",
     "text": "For fall 2027 entry, first-year undergraduate applications close on 15 March 2027. This date applies only to admission. Scholarship applications have a separate deadline of 1 March 2027.",
     "deadline": "2027-03-15",
-    "required_on": "First-year application instructions and checklists for fall 2027"
+    "required_on": "First-year application instructions and checklists for fall 2027",
+    "term": "fall 2027",
+    "scholarship": "2027-03-01"
   },
   "pages": [
     {
