@@ -28,22 +28,22 @@
     window.mizanRouteCleanup = () => {
       if (outer.pushState === mirror) outer.pushState = push;
       delete window.mizanRouteCleanup;
+      window.addEventListener('pageshow', syncCloudRoutes, {once:true});
     };
     window.addEventListener('pagehide', window.mizanRouteCleanup, {once:true});
-    window.addEventListener('pageshow', e => { if (e.persisted) syncCloudRoutes(); });
   }
   syncCloudRoutes();
   function bind(root) {
-    for (const link of root.querySelectorAll('a[href^="./"]')) {
-      link.addEventListener('click', event => {
-        if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-        const native = Array.from(document.querySelectorAll('.st-key-mizanRoutes a'))
-          .find(a => a.pathname === link.pathname);
-        if (!native) return;
-        event.preventDefault();
-        if (link.pathname !== location.pathname) native.click();
-      });
-    }
+    root.addEventListener('click', event => {
+      const link = event.target.closest('a[href^="./"]');
+      if (!link || event.defaultPrevented || event.ctrlKey || event.metaKey
+          || event.shiftKey || event.altKey || event.button) return;
+      const native = Array.from(document.querySelectorAll('.st-key-mizanRoutes a'))
+        .find(a => a.pathname === link.pathname);
+      if (!native) return;
+      event.preventDefault();
+      if (link.pathname !== location.pathname) native.click();
+    });
   }
   if (container.querySelector('.mizan-nav')) {
     bind(container);
@@ -51,7 +51,13 @@
     const frame = document.createElement('iframe');
     frame.className = 'mizan-home';
     frame.title = 'Mizan AI homepage';
-    frame.addEventListener('load', () => bind(frame.contentDocument));
+    const connect = () => {
+      if (!frame.contentDocument) return;
+      bind(frame.contentDocument);
+      frame.removeEventListener('load', connect);
+    };
+    frame.addEventListener('mizan:document', connect);
+    frame.addEventListener('load', connect);
     frame.src = new URLSearchParams(location.search).get('lang') === 'ar'
       ? './index.html?lang=ar' : './index.html';
     container.append(frame);

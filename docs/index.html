@@ -2,6 +2,12 @@
 <html lang="en" data-type="software" data-ground="sky" data-radius="soft" data-buttons="solid" data-motion>
 <head>
   <meta charset="utf-8">
+  <script>
+    // Enable the embedded homepage links before fonts and photos load.
+    if (window.frameElement?.classList.contains('mizan-home')) {
+      window.frameElement.dispatchEvent(new Event('mizan:document'));
+    }
+  </script>
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Mizan AI | Website content audits for web teams</title>
   <meta name="description" content="Audit a public website in English and Arabic. Find conflicting fees, outdated dates and repeated content, then export the evidence for your editors.">
