@@ -174,7 +174,9 @@ class LunaTests(unittest.TestCase):
         post.return_value = Mock(status_code=429, json=lambda: {
             "error": {"code": "project_spend_limit_exceeded", "message": "private-upstream-details"}
         })
-        app = AppTest.from_file(str(ROOT / "mvp/app.py")).run()
+        app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
+        app.query_params["view"] = "deadlines"
+        app.run()
         app.button[0].click().run()
         self.assertEqual(post.call_count, 1)
         self.assertIn("spending", app.warning[0].value)
@@ -189,7 +191,9 @@ class LunaTests(unittest.TestCase):
             return Mock(status_code=200, json=lambda: response(kwargs["json"]["input"]))
 
         post.side_effect = answer
-        app = AppTest.from_file(str(ROOT / "mvp/app.py")).run()
+        app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
+        app.query_params["view"] = "deadlines"
+        app.run()
         self.assertEqual(app.radio[0].value, "OpenAI")
         self.assertEqual(post.call_count, 0)
         app.button[0].click().run()

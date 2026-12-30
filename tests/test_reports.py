@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "mvp"))
 
 from checker import (Rule, creator_rows, csv_bytes, deadline_type, filter_rows,
-                     manual_details, parse, report, suggestion)
+                     manual_details, parse, proposed_edit, report, suggestion)
 from extraction import extract
 
 DEMO = json.loads((ROOT / "mvp/admissions-demo.json").read_text(encoding="utf-8"))
@@ -50,7 +50,7 @@ class ReportTests(unittest.TestCase):
         self.assertIn("Confirm whether", manual["action"])
         self.assertNotIn("Change to", manual["action"])
         self.assertFalse(suggestion(manual))
-        self.assertIn("١٥ مارس ٢٠٢٧", suggestion(outdated))
+        self.assertEqual(suggestion(outdated), ARABIC[2])
         self.assertFalse(suggestion(correct))
         for row in (read_csv(rows)[0], read_csv(creator_rows(rows))[0]):
             self.assertIn("2027-03-10", row.values())
@@ -122,7 +122,7 @@ class ReportTests(unittest.TestCase):
         self.assertEqual(audit[4]["status"], "Confirmed")
         self.assertEqual(editor[2]["Reviewed excerpt"], audit[2]["quote"])
         self.assertEqual(editor[3]["Date on page"], "")
-        self.assertIn("15 March 2027", suggestion(rows[1]))
+        self.assertIn("the fifteenth of March 2027", suggestion(rows[1]))
 
     def test_both_files_escape_spreadsheet_formulas(self):
         row, = review([ARABIC[2]], [parse(ARABIC[2])])
@@ -133,7 +133,101 @@ class ReportTests(unittest.TestCase):
                     self.assertTrue(record[key].startswith("'"))
 
 
+class WordingTests(unittest.TestCase):
+    def row(self, text, quote=None):
+        fact = parse(text)
+        if quote is not None:
+            fact = replace(fact, quote=quote)
+        return review([text], [fact])[0]
+
+    def test_exact_demo_edits_and_recheck(self):
+        texts = [p["text"] for p in DEMO["pages"]]
+        rows = review(texts, list(map(parse, texts)), confirmed={"E"})
+        expected = [
+            "Applying to Engineering as a first-year student for fall 2027? Submit your application by the fifteenth of March 2027.",
+            "آخر موعد لتقديم طلبات القبول في السنة الأولى من مرحلة البكالوريوس لفصل الخريف ٢٠٢٧ هو ١٥ مارس ٢٠٢٧.",
+            "To apply for first-year admission in fall 2027, complete the application form and upload your official transcript. The application deadline is March 15, 2027.",
+        ]
+        before = csv_bytes(rows), csv_bytes(creator_rows(rows))
+        edits = [proposed_edit(r) for r in rows[1:4]]
+        self.assertEqual([e.corrected for e in edits], expected)
+        self.assertEqual([e.original for e in edits], ["first", "١", ""])
+        self.assertEqual([e.prefix + e.original + e.suffix for e in edits], texts[1:4])
+        self.assertEqual(before, (csv_bytes(rows), csv_bytes(creator_rows(rows))))
+        texts[1:4] = expected
+        checked = review(texts, list(map(parse, texts)), confirmed={"E"})
+        self.assertEqual([r["status"] for r in checked], ["Correct"] * 4 + ["Confirmed"])
+        self.assertFalse(any(map(suggestion, checked)))
+
+    def test_short_quote_replaces_only_the_verified_occurrence(self):
+        heading = "Fall 2027 · First-year admission — Design & Engineering\nBriefing on 1 March 2027.\n"
+        quote = "Submit the application by 1 March 2027."
+        footer = " Keep a copy of form 1."
+        row = self.row(heading + quote + footer, quote)
+        self.assertEqual(suggestion(row), heading + "Submit the application by 15 March 2027." + footer)
+        # With no unique evidence for which occurrence to update, leave both alone.
+        self.assertIsNone(proposed_edit(self.row(row["text"])))
+        self.assertIsNone(proposed_edit(self.row(row["text"], "1 March 2027")))
+        different = self.row(heading.replace("1 March", "2 March") + quote, quote)
+        self.assertEqual(different["status"], "Manual review")
+        self.assertFalse(suggestion(different))
+
+    def test_style_spacing_and_digits(self):
+        prefix = "Fall 2027 · First-year applications due by "
+        for original, target in [
+            ("MARCH 1ST, 2027", "MARCH 15TH, 2027"),
+            ("Mar. 2nd, 2027", "Mar. 15th, 2027"),
+            ("the FIRST of March 2027", "the FIFTEENTH of March 2027"),
+            ("2027-03-01", "2027-03-15"), ("03/20/2027", "03/15/2027"),
+            ("20.03.2027", "15.03.2027"), ("۱ March ۲۰۲۷", "۱۵ March ۲۰۲۷"),
+        ]:
+            with self.subTest(original=original):
+                self.assertEqual(suggestion(self.row(prefix + original)), prefix + target)
+        text = "آخِر موعد لتقديم طلبات القبول في السنة الأولى لفصل الخريف ٢٠٢٧\nهو ١\u00a0  مارس ٢٠٢٧م."
+        self.assertEqual(suggestion(self.row(text)), text.replace("١", "١٥"))
+        row = self.row(prefix + "the Eighth of April 2026.")
+        self.assertEqual(suggestion(row), prefix + "the Fifteenth of March 2027.")
+        row = self.row(prefix + "2027-11-20")
+        self.assertEqual(suggestion(dict(row, approved="2027-02-03")), prefix + "2027-02-03")
+
+    def test_arabic_instructions_and_mixed_language(self):
+        text = "للتقديم للقبول في السنة الأولى لفصل الخريف ٢٠٢٧، أكمل طلب القبول وأرفق كشف الدرجات."
+        self.assertEqual(suggestion(self.row(text)), text + " آخر موعد لتقديم طلبات القبول هو ١٥ مارس ٢٠٢٧.")
+        mixed = self.row(text + " Keep your receipt.")
+        self.assertEqual(mixed["status"], "Missing")
+        self.assertFalse(suggestion(mixed))
+
+    def test_uncertain_or_inapplicable_edits(self):
+        for date_text in ("Monday, 1 March 2027", "1 March 2027 (Monday)", "1–5 March 2027",
+                          "03/04/2027", "04/04/2027"):
+            row = self.row("First-year applications for fall 2027 are due by " + date_text)
+            self.assertFalse(suggestion(row), date_text)
+        for text in (ARABIC[0], DEMO["pages"][4]["text"]):
+            self.assertFalse(suggestion(self.row(text)))
+        row = self.row(DEMO["pages"][1]["text"])
+        self.assertFalse(suggestion(dict(row, quote="not in the excerpt")))
+        self.assertFalse(suggestion(dict(row, date="2027-03-02")))
+
+
 class ExportSessionTests(unittest.TestCase):
+    def test_manual_edit_instructions_keep_original_without_copyable_guess(self):
+        from streamlit.testing.v1 import AppTest
+
+        app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
+        app.query_params["view"] = "deadlines"
+        app.run()
+        if app.radio:
+            app.radio[0].set_value("Rules only").run()
+        text = "First-year applications for fall 2027 are due Monday, 1 March 2027."
+        app.text_area[0].set_value(text).run()
+        app.button[0].click().run()
+        self.assertFalse(app.exception)
+        pane = next(e for e in app.expander if e.label == "Suggested wording · A")
+        self.assertIn(text, pane.get("html")[0].proto.body)
+        self.assertIn("Manual edit needed", pane.info[0].value)
+        self.assertIn("15 Mar 2027", pane.info[0].value)
+        self.assertFalse(pane.get("bidi_component"))
+
     def test_no_requests_for_reporting_actions(self):
         from dataclasses import asdict
         from unittest.mock import patch
@@ -146,10 +240,16 @@ class ExportSessionTests(unittest.TestCase):
 
         with patch.dict(os.environ, OPENAI_API_KEY="test-only"), \
                 patch("extraction.cloud_answer", side_effect=fixture) as cloud:
-            app = AppTest.from_file(str(ROOT / "mvp/app.py")).run()
+            app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
+            app.query_params["view"] = "deadlines"
+            app.run()
             app.button[0].click().run()
             self.assertEqual(cloud.call_count, 5)
             self.assertEqual(len(app.get("download_button")), 2)
+            self.assertEqual([e.label for e in app.expander if e.label.startswith("Suggested wording")],
+                             ["Suggested wording · B", "Suggested wording · C", "Suggested wording · D"])
+            self.assertEqual(len(app.get("bidi_component")), 3)
+            self.assertEqual(app.session_state["cloud_runs"], 1)
             app.button[2].click().run()
             self.assertEqual(app.session_state["confirmed"], {"E"})
             stamp = app.session_state["reviewed_at"]

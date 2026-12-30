@@ -1,148 +1,183 @@
 <!doctype html>
-<html lang="en" data-type="software">
+<html lang="en" data-type="software" data-ground="sky" data-radius="soft" data-buttons="solid" data-motion>
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Mizan AI | Website content review for web teams</title>
-  <meta name="description" content="See how an editor would check a new university admissions deadline across English and Arabic pages while keeping a separate scholarship deadline.">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Mizan AI | Website content audits for web teams</title>
+  <meta name="description" content="Audit a public website in English and Arabic. Find conflicting fees, outdated dates and repeated content, then export the evidence for your editors.">
   <meta name="page-type" content="software">
   <meta name="site-kind" content="software">
+  <meta name="theme-color" content="#ffffff">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Mizan AI | Website content review">
-  <meta property="og:description" content="Follow a fictional admissions change across five English and Arabic page excerpts.">
-  <link rel="canonical" href="https://robert-laws.github.io/qstp-accelerate/">
-  <meta property="og:url" content="https://robert-laws.github.io/qstp-accelerate/">
-  <meta property="og:image" content="https://robert-laws.github.io/qstp-accelerate/assets/admissions-review.png">
+  <meta property="og:title" content="Mizan AI | Website content audits">
+  <meta property="og:description" content="Search website facts, compare English and Arabic passages and share findings with your editors.">
+  <meta property="og:image" content="https://robert-laws.github.io/qstp-accelerate/assets/share.jpg">
   <meta name="twitter:card" content="summary_large_image">
+  <meta property="og:url" content="https://robert-laws.github.io/qstp-accelerate/">
+  <link rel="canonical" href="https://robert-laws.github.io/qstp-accelerate/">
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" type="font/woff2" href="assets/fonts/reddit-sans-latin-wght-normal.woff2" crossorigin>
+  <link rel="stylesheet" href="assets/motion/motion.css">
   <link rel="stylesheet" href="style.css">
+  <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+  <noscript><style>.switch,#language,.nav__toggle,.use-options,.diagram,.app-frame article,.rows{display:none}.app-frame noscript{display:block;grid-column:1/-1;padding:24px}.map .skyline{height:auto}</style></noscript>
+  <script defer src="site.js"></script>
+  <script type="module" src="assets/motion/motion.js"></script>
+  <script type="module" src="assets/moments/moments.js"></script>
 </head>
-<body id="top">
-  <header class="nav">
-    <div class="wrap">
-      <a class="skip-link" href="#overview">Skip to content</a>
-      <a class="brand" href="#top"><img src="assets/mark.svg" width="40" height="40" alt="">Mizan <span>AI</span></a>
-      <nav aria-label="Main">
-        <a href="#example">Example</a>
-        <a href="#prototype">Prototype</a>
-        <a href="#plans">Plans</a>
-      </nav>
+<body>
+<!-- Software · split · navy and teal · sky · Reddit Sans, JetBrains Mono, IBM Plex Sans Arabic · direct nav · solid · space · fluted-glass · liquid-type · close-word -->
+<svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <symbol id="out" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h18m-7-7 7 7-7 7"/></symbol>
+  <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v18m-7-7 7 7 7-7"/></symbol>
+  <symbol id="globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><ellipse cx="12" cy="12" rx="4.3" ry="9.5"/><path d="M3 12h18"/></symbol>
+  <symbol id="bars" viewBox="0 0 24 24"><path d="M3 8h18M3 16h18"/></symbol>
+  <symbol id="lens" viewBox="0 0 24 24"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/><path d="M8 12h8M12 8v8M9 9l6 6m-6 0 6-6"/></symbol>
+  <symbol id="file" viewBox="0 0 24 24"><path d="M14 2.5H6a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-11zM14 3v6h6M8 13h8m-8 4h5"/></symbol>
+  <symbol id="shield" viewBox="0 0 24 24"><path d="M12 2 3.5 5.5V11Q4 18 12 22q8-4 8.5-11V5.5zM8.5 11.5l2.5 2.6 5-5.2"/></symbol>
+  <symbol id="review" viewBox="0 0 24 24"><path d="m3 7 9-4.5L21 7l-9 4.5zM3 12l9 4.5 9-4.5M3 17l9 4.5 9-4.5"/></symbol>
+  <symbol id="calendar" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="17" rx="3"/><path d="M7.5 2v5m9-5v5M3 10h18m-12 5 2 2 4-4"/></symbol>
+  <symbol id="plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol>
+  <symbol id="tick" viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></symbol>
+</svg>
+<header class="nav">
+  <div class="wrap">
+    <a class="skip-link" href="#top" data-ar="انتقل إلى المحتوى">Skip to content</a>
+    <a class="brand" href="#top" dir="ltr"><img src="assets/mark.svg" width="36" height="36" alt="">Mizan<span>AI</span></a>
+    <nav id="links" class="nav__links" aria-label="Main">
+      <a href="#how" data-ar="كيف يعمل">How it works</a>
+      <a href="#uses" data-ar="حالات الاستخدام">Use cases</a>
+      <a href="#faq" data-ar="أسئلة شائعة">FAQ</a>
+    </nav>
+    <div class="tools">
+      <button id="language" type="button"><svg aria-hidden="true"><use href="#globe"/></svg><span lang="ar">العربية</span></button>
+      <a class="btn btn--primary" href="https://mizan-ai-demo.streamlit.app/?view=audit"><span data-ar="افحص موقعًا">Audit a website</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+      <button class="nav__toggle" aria-expanded="false" aria-controls="links" aria-label="Menu"><svg aria-hidden="true"><use href="#bars"/></svg></button>
     </div>
-  </header>
-
-  <main id="overview">
-    <section class="hero" data-enter aria-labelledby="headline">
-      <div class="wrap">
-        <div class="hero-text">
-          <p class="label">Website content review</p>
-          <h1 id="headline">Keep website content <em>accurate.</em></h1>
-          <p class="hero__lead">An old deadline on a department page can make applicants think they’ve missed their chance.</p>
-          <p>Mizan AI is a prototype designed to help web teams compare English and Arabic pages with approved sources and verify corrections.</p>
-          <a class="btn" href="#example">See the example
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></svg>
-          </a>
-        </div>
-
-        <figure class="comparison" aria-label="Fictional university deadline comparison">
-          <div class="calendar">
-            <div class="paper-title">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 5 3 3 5-5"/></svg>
-              Approved calendar
-            </div>
-            <p>First-year admissions · Fall 2027</p>
-            <time datetime="2027-03-15">15 March 2027</time>
-          </div>
-          <div class="excerpt">
-            <div class="paper-title">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3h9l5 5v13H5zM14 3v6h5M9 13h6m-6 4h4"/></svg>
-              Engineering admissions
-            </div>
-            <blockquote>“Submit your application by <span><mark>the first of March 2027</mark>.”</span></blockquote>
-            <p class="edit">
-              <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 16 12-12a2 2 0 0 1 3 0l1 1a2 2 0 0 1 0 3L8 20l-5 1zM14 6l4 4m-5 11h8"/></svg>
-              Change to 15 March 2027
-            </p>
-          </div>
-          <figcaption>Fictional university example</figcaption>
-        </figure>
-      </div>
-    </section>
-
-    <section id="example" aria-labelledby="example-heading">
-      <div class="wrap">
-        <div class="intro">
-          <p class="label">Admissions example</p>
-          <h2 id="example-heading">One deadline, five pages</h2>
-          <p>A fictional university extends first-year admissions to <strong>15 March 2027</strong>. Scholarships still close on <strong>1 March</strong>.</p>
-          <p>An editor needs to update two dates and add a missing one. Open each excerpt to see why.</p>
-        </div>
-
-        <div class="pages">
-          <details>
-            <summary>How to apply <span>Correct</span></summary>
-            <blockquote>First-year students seeking admission for fall 2027 must submit their application by March 15, 2027.</blockquote>
-            <p>Keep the date. It matches the approved calendar.</p>
-          </details>
-          <details>
-            <summary>Engineering admissions <span class="issue">Outdated</span></summary>
-            <blockquote>Applying to Engineering as a first-year student for fall 2027? Submit your application by the first of March 2027.</blockquote>
-            <p>Replace “the first of March 2027” with “15 March 2027” and check the revised text against the calendar.</p>
-          </details>
-          <details>
-            <summary>Admissions FAQ (Arabic) <span class="issue">Outdated</span></summary>
-            <blockquote lang="ar" dir="rtl">آخر موعد لتقديم طلبات القبول في السنة الأولى من مرحلة البكالوريوس لفصل الخريف ٢٠٢٧ هو ١ مارس ٢٠٢٧.</blockquote>
-            <p>The FAQ still gives the old deadline. Change <bdi lang="ar" dir="rtl">١ مارس ٢٠٢٧</bdi> to <bdi lang="ar" dir="rtl">١٥ مارس ٢٠٢٧</bdi>.</p>
-          </details>
-          <details>
-            <summary>First-year application checklist <span class="issue">Missing date</span></summary>
-            <blockquote>To apply for first-year admission in fall 2027, complete the application form and upload your official transcript.</blockquote>
-            <p>Add 15 March 2027. The university requires the deadline on application checklists.</p>
-          </details>
-          <details>
-            <summary>Funding for new students <span>Exception</span></summary>
-            <blockquote>First-year students entering in fall 2027 must submit their scholarship applications by 1 March 2027.</blockquote>
-            <p>Keep 1 March once the editor confirms that the date applies to scholarships.</p>
-          </details>
-        </div>
-      </div>
-    </section>
-
-    <section id="prototype" aria-labelledby="prototype-heading">
-      <div class="wrap">
-        <div>
-          <p class="label">Local prototype</p>
-          <h2 id="prototype-heading">Checking the corrections</h2>
-          <p>In a local test, AI extracted dates and quotations from these five excerpts. The checker compared the dates with the calendar. An editor confirmed the scholarship exception.</p>
-          <p>Three pages needed edits. Correcting the Engineering page brought that count down to two. After the editor updated the Arabic FAQ and checklist, the final check found no outstanding edits.</p>
-        </div>
-        <a class="screenshot" href="assets/admissions-review.png">
-          <img src="assets/admissions-review.png" width="1504" height="1000" loading="lazy"
-               alt="Mizan AI admissions review showing three pages needing edits and two requiring no change.">
-          Open full-size screenshot
-        </a>
-      </div>
-    </section>
-
-    <section id="plans" aria-labelledby="plans-heading">
-      <div class="wrap">
-        <div>
-          <p class="label">What’s planned</p>
-          <h2 id="plans-heading">Site-wide monitoring</h2>
-        </div>
-        <div>
-          <p>A future version would scan a whole site on a schedule and compare facts such as bank fees or permit requirements with sources the team chooses.</p>
-          <p>Editors would get a prioritized list of changes, approve exceptions and publish corrections. Mizan AI would then recheck the live pages.</p>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="headline">
     <div class="wrap">
-      <span class="brand">Mizan <span>AI</span></span>
-      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+      <div class="hero-text grid hero__grid">
+        <div class="hero__text">
+          <p class="hero__kicker"><svg aria-hidden="true"><use href="#lens"/></svg><span data-ar="تدقيق محتوى المواقع بالعربية والإنجليزية">English and Arabic website audits</span></p>
+          <h1 id="headline" data-enter-whole><span data-ar="اعرف ما ينشره">Know what your</span> <span data-ar="موقعك.">website says.</span> <em data-ar="وما يحتاج إلى تعديل.">Find what to fix.</em></h1>
+          <p class="hero__lead" data-ar="أدخل رابطًا عامًا ليفهرس ميزان الرسوم وساعات العمل والشروط وغيرها، ويعرض لفريقك المعلومات المتعارضة والنصوص المكررة والمواعيد المنقضية.">Enter a URL. Mizan AI builds a searchable inventory of fees, hours, policies and more, then flags conflicting details, past deadlines and repeated text.</p>
+          <div class="btn-row">
+            <a class="btn btn--primary" href="https://mizan-ai-demo.streamlit.app/?view=audit"><span data-ar="افحص موقعًا">Audit a website</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+            <a class="btn btn--secondary" href="https://mizan-ai-demo.streamlit.app/?view=sample"><span data-ar="شاهد نموذجًا">Explore a sample</span><svg aria-hidden="true"><use href="#arrow" class="forward"/></svg></a>
+          </div>
+        </div>
+        <div class="hero__media">
+          <div class="review-window" id="preview">
+            <div class="window-top">
+              <div class="window-title"><svg aria-hidden="true"><use href="#review"/></svg><strong data-ar="نموذج تدقيق">Sample audit</strong></div>
+              <div class="switch" role="group" aria-label="Compare facts">
+                <button aria-pressed="true" data-fact="0" data-ar="الرسوم">Fees</button>
+                <button aria-pressed="false" data-fact="1" data-ar="الساعات">Hours</button>
+              </div>
+            </div>
+            <div class="approval"><svg aria-hidden="true"><use href="#lens"/></svg><span data-ar="متحف افتراضي">Fictional museum</span><strong data-ar="٥ صفحات · ١٥ نتيجة">5 pages · 15 entries</strong></div>
+            <div class="snippet">
+              <div class="snippet-title"><svg aria-hidden="true"><use href="#file"/></svg><b data-ar="خطّط لزيارتك">Plan your visit</b><span class="lang">EN</span><span class="status outdated">Review</span></div>
+              <p lang="en" dir="ltr"><span id="fact-en">Entry fee</span>: <mark id="value-en">QAR 50</mark></p>
+            </div>
+            <div class="snippet">
+              <div class="snippet-title"><svg aria-hidden="true"><use href="#file"/></svg><b data-ar="خطّط لزيارتك">Plan your visit</b><span class="lang">AR</span><span class="status outdated">Review</span></div>
+              <p lang="ar" dir="rtl"><span id="fact-ar">رسوم الدخول</span>: <mark id="value-ar">٤٠ ريال قطري</mark></p>
+            </div>
+            <div class="window-base"><span class="result-count" aria-live="polite">Two different fees</span><a href="#how"><span data-ar="راجع الأدلة">See evidence</span><svg class="forward" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+          </div>
+        </div>
+      </div>
     </div>
-  </footer>
+  </section>
+  <section id="how" class="section" aria-labelledby="how-title">
+    <div class="wrap">
+      <div class="intro">
+        <h2 id="how-title" data-ar="ماذا يكشف تدقيق الموقع؟">What a website audit reveals</h2>
+        <p data-ar="يعلن متحف افتراضي رسمين مختلفين للدخول. أيهما سيدفع الزائر؟ راجع الأدلة التي يحصل عليها المحرر قبل تعديل أي صفحة.">A museum visitor sees two different ticket prices. Which one will they pay? Explore the evidence an editor can use to check the fee and decide what else needs attention.</p>
+      </div>
+      <div class="app-frame">
+        <div class="report-head"><strong data-ar="فهرس المتحف الافتراضي">Museum inventory</strong><span data-ar="اختر فئة">Select a category</span></div>
+        <div class="rows" id="page-list" role="group" aria-label="Information categories"></div>
+        <article id="finding" aria-live="polite" aria-atomic="true"></article>
+        <noscript>Open the sample audit to inspect all 15 entries.</noscript>
+      </div>
+      <p class="handoff" data-ar="يفحص ميزان ما يصل إلى خمس صفحات عامة. ابحث في النص الأصلي وصفِّ النتائج حسب الفئة أو اللغة، ثم صدّر الملاحظات المفتوحة أو الفهرس الكامل.">Mizan reads up to five linked public pages. Search the original text, filter by category or language, then export open findings for editors or keep the full inventory.</p>
+      <a class="btn btn--secondary inline-action" href="https://mizan-ai-demo.streamlit.app/?view=sample"><span data-ar="افتح نموذج التدقيق الكامل">Open the full sample audit</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+  </section>
+  <section id="uses" class="section" aria-labelledby="use-title">
+    <div class="wrap use-grid">
+      <div>
+        <h2 id="use-title" data-ar="كيف تستخدم فرق المواقع ميزان؟">How web teams use the findings</h2>
+        <p class="lead" data-ar="يتكرر نشر المعلومة نفسها في صفحات تديرها فرق مختلفة. يسهّل الفهرس تحديد الصفحات التي تستدعي المراجعة عند تغيير هذه المعلومة.">When a fee or policy changes, several teams may need to update their pages. A searchable inventory shows editors where the same information appears.</p>
+        <div class="use-options" role="group" aria-label="Use cases">
+          <button data-sector="0" aria-pressed="true"><span data-ar="رسوم دخول المتحف">Museum ticket prices</span><svg class="forward" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button data-sector="1" aria-pressed="false"><span data-ar="ساعات عمل الفروع">Branch opening hours</span><svg class="forward" aria-hidden="true"><use href="#arrow"/></svg></button>
+          <button data-sector="2" aria-pressed="false"><span data-ar="مواعيد القبول الجامعي">Admissions deadlines</span><svg class="forward" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="map" data-visual>
+        <img class="skyline" src="assets/doha.jpg" alt="" fetchpriority="low" width="960" height="640">
+        <div class="glass" data-fx="fluted-glass" data-fx-seed="28" data-fx-params='{"speed":0.018,"angle":-16,"ribWidth":34}' aria-hidden="true"></div>
+        <div class="diagram" aria-live="polite" aria-atomic="true">
+          <div class="origin"><svg aria-hidden="true"><use href="#calendar"/></svg><div><small data-ar="موضوع البحث">Search topic</small><strong id="source">Entry fee</strong></div></div>
+          <svg class="branches" viewBox="0 0 300 60" preserveAspectRatio="none" aria-hidden="true"><path d="M150 0v60m0-60v20q0 10-10 10H12Q2 30 2 40v20M150 0v20q0 10 10 10h128q10 0 10 10v20"/></svg>
+          <div id="destinations"></div>
+          <p id="outcome"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="section" id="faq" aria-labelledby="faq-title">
+    <div class="wrap">
+      <h2 id="faq-title" data-ar="أسئلة شائعة">Frequently asked questions</h2>
+      <div class="faq">
+        <details open>
+          <summary data-ar="ما المواقع التي يمكن فحصها؟">What can I audit?</summary>
+          <p data-ar="أدخل رابط صفحة عامة دون معلمات استعلام. يفحص ميزان الصفحة وأربع صفحات مرتبطة بها كحد أقصى من الموقع نفسه. يمكنك تحديد العدد والفئات في إعدادات التدقيق.">Enter a public page without query parameters. Mizan checks that page and up to four linked HTML pages on the same site. Choose the page limit and categories in Audit settings.</p>
+        </details>
+        <details>
+          <summary data-ar="هل تعني الملاحظة وجود خطأ؟">Does a flag mean the website is wrong?</summary>
+          <p data-ar="الملاحظة دعوة للمراجعة. قد تختلف الأسعار حسب الفئة وقد يكون التاريخ القديم جزءًا من الأرشيف. راجع النصوص الأصلية قبل اعتماد النتيجة. لا يغيّر ميزان أي صفحة.">A flag asks an editor to check the evidence. Prices may differ by audience, and an old date may belong to an archive. Compare the source passages and mark the finding reviewed. Mizan never changes a website.</p>
+        </details>
+        <details>
+          <summary data-ar="ما دور الذكاء الاصطناعي؟">Where does AI help?</summary>
+          <p data-ar="تُنشئ القواعد الفهرس وتحدّد الأنماط الشائعة. عند تفعيل المقارنة الاختيارية بالذكاء الاصطناعي، يرسل ميزان ما يصل إلى ٢٤ مقتطفًا إلى OpenAI لمراجعة اختلاف المعنى بين النصوص العربية والإنجليزية. استخدم معلومات عامة فقط.">Rules build the inventory and flag common patterns. When available, optional AI compares up to 24 selected passages for differences in meaning across English and Arabic. Enabling it sends those passages to OpenAI. Use public information only.</p>
+        </details>
+        <details>
+          <summary data-ar="هل يمكن البحث بالعربية؟">Can I search in Arabic?</summary>
+          <p data-ar="نعم. ابحث عن «رسوم» في الفهرس التجريبي أو اختر اللغة العربية. يتعرّف البحث على الأرقام العربية والغربية وتحفظ التقارير النص الأصلي. واجهة التدقيق بالإنجليزية.">Yes. In the sample inventory, search for رسوم or filter by AR. Arabic and Western numerals match in search. Reports keep the original text. The audit interface is in English.</p>
+        </details>
+        <details>
+          <summary data-ar="لماذا لم تُفحص بعض الصفحات؟">Why were some pages skipped?</summary>
+          <p data-ar="تحظر بعض المواقع الوصول الآلي أو تحمّل محتواها باستخدام جافاسكربت. يحترم ميزان قيود الفحص ويتجاوز صفحات تسجيل الدخول وملفات PDF. يعرض تقرير التغطية الصفحات المقروءة.">Some sites block automated access or load content with JavaScript. Mizan respects crawl restrictions and skips login areas and PDFs. Check Page coverage for the pages actually read.</p>
+        </details>
+        <details>
+          <summary data-ar="هل يمكن مقارنة موعد بتاريخ معتمد؟">Can I check a deadline against an approved date?</summary>
+          <p data-ar="استخدم أدوات المواعيد لمراجعة الجامعة الافتراضية أو أمثلة المدارس المحفوظة أو لإدخال نص وتاريخ معتمد للمقارنة.">Open Deadline tools for the fictional university review, saved school examples or a blank comparison. These tools let you supply the reference date yourself.</p>
+          <a class="audit-link" href="https://mizan-ai-demo.streamlit.app/?view=deadlines" data-ar="افتح أدوات المواعيد">Open Deadline tools ↗</a>
+        </details>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="closing">
+  <div class="wrap">
+    <div class="close-word">
+      <h2 dir="ltr" data-moment="liquid-type" data-moment-opts='{"strength":0.35}'>Mizan <span>AI</span></h2>
+      <p data-ar="ابدأ بصفحة عامة، وحدّد المعلومات التي تحتاج إلى مراجعة.">Start with a public page and see what needs your team’s attention.</p>
+      <a class="btn btn--primary" href="https://mizan-ai-demo.streamlit.app/?view=audit"><span data-ar="افحص موقعًا">Audit a website</span><svg aria-hidden="true"><use href="#out"/></svg></a>
+    </div>
+    <div class="directory"><a class="brand" dir="ltr" href="#top"><img src="assets/mark.svg" width="32" height="32" alt="">Mizan<span>AI</span></a>
+      <a href="https://github.com/robert-laws/qstp-accelerate" data-ar="المصدر على GitHub">Source on GitHub</a>
+      <a href="#top" data-ar="أعلى الصفحة">Back to top</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

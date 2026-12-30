@@ -1,2 +1,5 @@
 streamlit==1.69.0
 requests==2.34.2
+beautifulsoup4==4.14.3
+protego==0.5.0
+urllib3==2.8.1

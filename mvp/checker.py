@@ -6,21 +6,29 @@ import unicodedata
 from dataclasses import asdict, dataclass
 from datetime import date
 
-MONTHS = {
-    word: n for language in (
-        "january february march april may june july august september october november december",
-        "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر",
-    ) for n, word in enumerate(language.split(), 1)
-}
+_EN_MONTHS = "January February March April May June July August September October November December".split()
+_AR_MONTHS = "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()
+_LEVANT_MONTHS = ("كانون الثاني", "شباط", "آذار", "نيسان", "أيار", "حزيران",
+                  "تموز", "آب", "أيلول", "تشرين الأول", "تشرين الثاني", "كانون الأول")
+_DIGITS = ("0123456789", "٠١٢٣٤٥٦٧٨٩", "۰۱۲۳۴۵۶۷۸۹")
+
+
+def normalize(text):
+    t = unicodedata.normalize("NFKC", text).lower().translate(str.maketrans(
+        "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹‐‑–—أإآٱ", "01234567890123456789----اااا"
+    ))
+    return " ".join(re.sub(r"[ـ\u064b-\u065f\u0670\u200e\u200f]", "", t).split())
+
+
+MONTHS = {normalize(word): n for names in (_EN_MONTHS, _AR_MONTHS, _LEVANT_MONTHS)
+          for n, word in enumerate(names, 1)}
 ORDINALS = {name: n for n, name in enumerate(
     "first second third fourth fifth sixth seventh eighth ninth tenth eleventh twelfth "
     "thirteenth fourteenth fifteenth sixteenth seventeenth eighteenth nineteenth twentieth".split(), 1
 )}
-for number, name in enumerate(list(MONTHS)[:12], 1):
-    MONTHS[name[:3]] = number
-MONTHS.update({"sept": 9, "ابريل": 4, "اغسطس": 8, "اذار": 3, "نيسان": 4,
-               "ايار": 5, "حزيران": 6, "تموز": 7, "اب": 8, "ايلول": 9,
-               "تشرين الاول": 10, "تشرين الثاني": 11, "كانون الاول": 12, "كانون الثاني": 1})
+for number, name in enumerate(_EN_MONTHS, 1):
+    MONTHS[name[:3].lower()] = number
+MONTHS["sept"] = 9
 for n, word in enumerate(list(ORDINALS)[:9], 1):
     for sep in (" ", "-"):
         ORDINALS[f"twenty{sep}{word}"] = 20 + n
@@ -45,13 +53,6 @@ SEASONS = {"خريف": "fall", "ربيع": "spring", "صيف": "summer", "شتا
            "autumn": "fall", **{s: s for s in "fall spring summer winter".split()}}
 SEASON = "|".join(sorted(SEASONS, key=len, reverse=True))
 GAP = r"[ ,،:/-]+(?:(?:semester|term|intake|entry|of|لعام|عام|لسنة|للعام|فصل|الفصل|ال) )*"
-
-
-def normalize(text):
-    t = unicodedata.normalize("NFKC", text).lower().translate(str.maketrans(
-        "٠١٢٣٤٥٦٧٨٩۰۱۲۳۴۵۶۷۸۹‐‑–—أإآٱ", "01234567890123456789----اااا"
-    ))
-    return " ".join(re.sub(r"[ـ\u064b-\u065f\u0670\u200e\u200f]", "", t).split())
 
 
 @dataclass(frozen=True)
@@ -308,21 +309,179 @@ def filter_rows(rows, status="", query="", *, action_only=False):
             and (not needle or needle in normalize(row["title"] + " " + row["text"]))]
 
 
-def suggestion(row):
-    """Offer a sentence only for a verified admissions correction."""
-    if row["status"] not in ("Missing", "Outdated") or row["event"] != "admission":
-        return ""
-    d = date.fromisoformat(row["approved"])
-    text = row["quote"]
-    arabic = re.search(r"[ء-ي]", text)
+@dataclass(frozen=True)
+class Edit:
+    """An editor can accept this single change without losing surrounding text."""
+    prefix: str
+    original: str
+    replacement: str
+    suffix: str
+
+    @property
+    def corrected(self):
+        return self.prefix + self.replacement + self.suffix
+
+
+def _digits(number, sample, width=1):
+    systems = [digits for digits in _DIGITS if any(c in digits for c in sample)]
+    if len(systems) != 1:
+        return None
+    return str(number).zfill(width).translate(str.maketrans(_DIGITS[0], systems[0]))
+
+
+def _case(word, sample):
+    if sample.isupper():
+        return word.upper()
+    if sample.islower():
+        return word.lower()
+    if sample.istitle():
+        return word.title()
+    if sample == sample.capitalize():
+        return word.capitalize()
+    return None
+
+
+def _date_part(part, sample, target, *, numeric=False):
+    """Render one changed component using the original convention."""
+    if sample.isdecimal():
+        padded = numeric or sample[0] in "0٠۰" or part == "year"
+        return _digits(target, sample, len(sample) if padded else 1)
+    if part == "month":
+        if re.search("[ء-ي]", sample):
+            names = _LEVANT_MONTHS if normalize(sample) in map(normalize, _LEVANT_MONTHS) else _AR_MONTHS
+            return names[target - 1]
+        name = _EN_MONTHS[target - 1]
+        if sample.lower() == "sept" or len(sample) == 3 and sample.lower() != "may":
+            name = name[:3]
+        return _case(name, sample)
+    ordinal = re.fullmatch(r"(\d+)(st|nd|rd|th)", sample, re.I)
+    if ordinal:
+        ending = "th" if 11 <= target <= 13 else {1: "st", 2: "nd", 3: "rd"}.get(target % 10, "th")
+        digits = _date_part("day", ordinal[1], target)
+        suffix = _case(ending, ordinal[2])
+        return digits + suffix if digits and suffix else None
+    arabic = bool(re.search("[ء-ي]", sample))
+    for word, n in ORDINALS.items():
+        if n != target or bool(re.search("[ء-ي]", word)) != arabic:
+            continue
+        if arabic:
+            return "الأول" if word == "الاول" else word
+        word = word.replace("-", " ") if " " in sample else word.replace(" ", "-")
+        return _case(word, sample)
+    return None
+
+
+def _source_offsets(text):
+    """Map normalized character positions back to the untouched quoted passage."""
+    chars, offsets = [], []
+    for index, char in enumerate(text):
+        if char.isspace():
+            if chars and chars[-1] != " ":
+                chars.append(" ")
+                offsets.append(index)
+        else:
+            for normalized in normalize(char):
+                chars.append(normalized)
+                offsets.append(index)
+    if "".join(chars).rstrip() != normalize(text):
+        return None
+    offsets.append(len(text))
+    return offsets
+
+
+def _replace_deadline(text, quote, observed, approved):
+    # Never replace a repeated string throughout the page. The evidence must
+    # identify one occurrence, and the displayed date must parse back exactly.
+    normalized = normalize(quote)
+    if text.count(quote) != 1 or dates(normalized) != [observed] or not observed:
+        return None
+    match = DATE_PATTERN.search(normalized)
+    offsets = _source_offsets(quote)
+    if not offsets or not match:
+        return None
+    if match[1]:  # Year first
+        groups = (1, 2, 3)
+    elif match[4]:  # Locale-free numbers are safe only with unambiguous order.
+        if int(match[4]) <= 12 and int(match[5]) <= 12:
+            return None
+        groups = (6, 5, 4) if int(match[4]) > 12 else (6, 4, 5)
+    else:
+        groups = (11, 8, 7) if match[7] else (11, 9, 10)
+
+    base = text.index(quote)
+    start = base + offsets[match.start()]
+    end = base + offsets[match.end()]
+    # A single parsed date can still be part of a range or tied to a weekday.
+    before = normalize(text[max(0, start - 45):start])
+    after = normalize(text[end:end + 22])
+    weekday = (r"\b(?:mon|tue|wed|thu|fri|sat|sun)(?:[a-z]*day)?\b|"
+               r"الاحد|الاثنين|الثلاثاء|الاربعاء|الخميس|الجمعة|السبت")
+    if (re.search(weekday, before + " " + after)
+            or re.search(r"\d{1,2} *(?:-|to|or|الى|او)$", before)
+            or re.search(r"(?:\b(?:opens?|published|updated|starts?)\b|يبدا|يفتح|تحديث)[^.?!؟]*$", before)):
+        return None
+
+    changes = []
+    old = date.fromisoformat(observed)
+    for part, group in zip(("year", "month", "day"), groups):
+        value = getattr(approved, part)
+        if value == getattr(old, part):
+            continue
+        left, right = (base + offsets[pos] for pos in match.span(group))
+        sample = text[left:right]
+        if normalize(sample) != match[group]:
+            return None
+        replacement = _date_part(part, sample, value, numeric=group <= 6)
+        if not replacement:
+            return None
+        changes.append((left, right, replacement))
+    if not changes:
+        return None
+    changes.sort()
+    left, right = changes[0][0], changes[-1][1]
+    result = text[left:right]
+    for a, b, replacement in reversed(changes):
+        result = result[:a-left] + replacement + result[b-left:]
+    edit = Edit(text[:left], text[left:right], result, text[right:])
+    revised_quote = edit.corrected[base:base + len(quote) + len(result) - (right - left)]
+    if dates(normalize(revised_quote)) != [approved.isoformat()]:
+        return None
+    return edit
+
+
+def proposed_edit(row):
+    """Only offer copy-ready text for a verified, applicable admission rule."""
+    if row["status"] not in ("Outdated", "Missing") or row["event"] != "admission":
+        return None
+    text, quote = row["text"], row["quote"]
+    if not quote.strip() or quote not in text or not row["approved"]:
+        return None
+    approved = date.fromisoformat(row["approved"])
+    if row["status"] == "Outdated":
+        return _replace_deadline(text, quote, row["date"], approved)
+
+    if row["date"] or dates(normalize(text)):
+        return None
+    arabic = re.search("[ء-ي]", text)
     english = re.search("[a-zA-Z]", text)
     if arabic and not english:
-        month = "يناير فبراير مارس أبريل مايو يونيو يوليو أغسطس سبتمبر أكتوبر نوفمبر ديسمبر".split()[d.month - 1]
-        when = f"{d.day} {month} {d.year}".translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩"))
-        return f"آخر موعد لتقديم طلبات القبول هو {when}."
-    if english and not arabic:
-        return f"Submit your application by {d.day} {d:%B %Y}."
-    return ""
+        sample = text if re.search(r"\d", text) else _DIGITS[1]
+        day = _digits(approved.day, sample)
+        year = _digits(approved.year, sample)
+        if not day or not year:
+            return None
+        sentence = f"آخر موعد لتقديم طلبات القبول هو {day} {_AR_MONTHS[approved.month - 1]} {year}."
+    elif english and not arabic:
+        sentence = f"The application deadline is {_EN_MONTHS[approved.month - 1]} {approved.day}, {approved.year}."
+    else:
+        return None
+    separator = "" if text[-1].isspace() else (" " if text.endswith((".", "!", "?", "؟")) else "\n")
+    return Edit(text, "", separator + sentence, "")
+
+
+def suggestion(row):
+    edit = proposed_edit(row)
+    return edit.corrected if edit else ""
 
 
 def creator_rows(rows):

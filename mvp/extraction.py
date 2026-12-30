@@ -85,12 +85,12 @@ class CloudError(Exception):
     """Fixed, user-safe messages only. Never pass through upstream error text."""
 
 
-def cloud_answer(text, key):
+def cloud_answer(text, key, *, instructions=CLOUD_PROMPT, output_format=FORMAT):
     response = requests.post(
         "https://api.openai.com/v1/responses",
         headers={"Authorization": f"Bearer {key}"},
-        json={"model": MODEL, "instructions": CLOUD_PROMPT, "input": text,
-              "text": {"format": FORMAT}, "reasoning": {"effort": "low"},
+        json={"model": MODEL, "instructions": instructions, "input": text,
+              "text": {"format": output_format}, "reasoning": {"effort": "low"},
               "max_output_tokens": MAX_OUTPUT_TOKENS, "store": False},
         timeout=(4, 24), allow_redirects=False,
     )

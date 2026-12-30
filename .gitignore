@@ -9,6 +9,7 @@
 !/mvp/**/
 !/mvp/**/*.py
 !/mvp/admissions-demo.json
+!/mvp/walkthrough.html
 !/tests/
 !/tests/**/
 !/tests/**/*.py

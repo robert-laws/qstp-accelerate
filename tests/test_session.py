@@ -5,12 +5,14 @@ import unittest
 
 from streamlit.testing.v1 import AppTest
 
-APP = Path(__file__).resolve().parents[1] / "mvp/app.py"
+APP = Path(__file__).resolve().parents[1] / "mvp/workspace.py"
 
 
 class EditorTests(unittest.TestCase):
     def setUp(self):
-        self.app = AppTest.from_file(str(APP)).run()
+        self.app = AppTest.from_file(str(APP))
+        self.app.query_params["view"] = "deadlines"
+        self.app.run()
         if self.app.radio:
             self.app.radio[0].set_value("Rules only").run()
         self.assertEqual(self.app.session_state["snapshot"][0], "Rules only")
