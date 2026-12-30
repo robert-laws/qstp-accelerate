@@ -2,6 +2,13 @@
 // It makes no API requests and has no effect on the user's review session.
 const byId = id => document.getElementById(id);
 const all = selector => Array.from(document.querySelectorAll(selector));
+// Navigate the whole tab when this document is the Streamlit homepage.
+all('a[href^="./?view="]').forEach(link => {
+  if (location.hostname === 'mizan-ai-demo.streamlit.app') {
+    link.href = location.origin + '/' + link.search;
+  }
+  link.target = '_top';
+});
 const menu = document.querySelector('.nav__toggle');
 const linkPanel = byId('links');
 function openMenu(open) {

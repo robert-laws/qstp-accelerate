@@ -20,7 +20,7 @@ class LandingTests(unittest.IsolatedAsyncioTestCase):
         return [call.args[0] for call in send.await_args_list]
 
     async def test_home_keeps_tools_on_same_origin(self):
-        for path, query in [("/", b""), ("/index.html", b"lang=ar")]:
+        for path, query in [("/index.html", b""), ("/index.html", b"lang=ar")]:
             start, body = await self.request(path, query)
             self.assertEqual(start["status"], 200)
             for tool in ["audit", "sample", "deadlines"]:
@@ -28,11 +28,12 @@ class LandingTests(unittest.IsolatedAsyncioTestCase):
         self.streamlit.assert_not_awaited()
 
     async def test_tool_and_internal_requests_reach_streamlit(self):
+        await self.request("/")
         for view in [b"audit", b"sample", b"deadlines"]:
             await self.request("/", b"view=" + view)
         await self.request("/_stcore/health")
         await self.request("/_stcore/stream", kind="websocket")
-        self.assertEqual(self.streamlit.await_count, 5)
+        self.assertEqual(self.streamlit.await_count, 6)
 
     async def test_only_public_assets(self):
         for path in ["/style.css", "/site.js", "/assets/mark.svg"]:

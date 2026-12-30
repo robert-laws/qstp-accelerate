@@ -8,6 +8,29 @@ from pathlib import Path
 
 import streamlit as st
 
+if st.query_params.get("view") not in {"audit", "sample", "deadlines"}:
+    st.set_page_config(page_title="Mizan AI | Website content audits", layout="wide")
+    # Start a real Streamlit session for Community Cloud, then display the
+    # same static document served by GitHub Pages, with its CSS isolated.
+    st.html("""
+    <style>
+      [data-testid="stHeader"]{display:none}
+      [data-testid="stMainBlockContainer"]{padding:0;max-width:none}
+      .mizan-home{display:block;width:100%;height:100dvh;border:0}
+    </style>
+    <script>
+    (() => {
+      const frame = document.createElement('iframe');
+      frame.className = 'mizan-home';
+      frame.title = 'Mizan AI homepage';
+      const arabic = new URLSearchParams(location.search).get('lang') === 'ar';
+      frame.src = arabic ? './index.html?lang=ar' : './index.html';
+      document.currentScript.parentElement.append(frame);
+    })();
+    </script>
+    """, unsafe_allow_javascript=True)
+    st.stop()
+
 from checker import (Rule, calendar_term, creator_rows, csv_bytes, deadline_type,
                      filter_rows, manual_details, pretty, proposed_edit, report)
 from extraction import CLOUD_RUN_LIMIT, LIMIT, MODEL, extract

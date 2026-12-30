@@ -85,12 +85,24 @@ class InventoryTests(unittest.TestCase):
 
 
 class AuditAppTests(unittest.TestCase):
+    def test_root_displays_homepage_instead_of_audit(self):
+        app = AppTest.from_file(str(ROOT / "mvp/workspace.py")).run()
+        self.assertFalse(app.exception)
+        self.assertTrue(any("./index.html" in el.proto.body for el in app.get("html")))
+        self.assertFalse(app.pills)
+
     @patch("audit_ui.crawl")
     def test_live_search_review_exports(self,reader):
         reader.return_value=(sample_pages(),[])
-        app=AppTest.from_file(str(ROOT/"mvp/workspace.py")).run()
+        app=AppTest.from_file(str(ROOT/"mvp/workspace.py"))
+        app.query_params["view"]="audit"
+        app.run()
         self.assertFalse(app.exception)
         self.assertEqual(app.pills[0].value,"Website audit")
+        header = next(el.proto.body for el in app.get("html") if 'class="mz top"' in el.proto.body)
+        self.assertIn('aria-label="Mizan AI home"', header)
+        self.assertIn('Back to home', header)
+        self.assertEqual(header.count('href="./"'), 2)
         app.text_input[0].set_value("https://www.example.org").run()
         app.button[0].click().run()
         self.assertFalse(app.exception)
