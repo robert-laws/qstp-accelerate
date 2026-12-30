@@ -19,6 +19,25 @@
     window.mizanHistorySync = true;
     window.addEventListener('popstate', mirror);
     window.navigation?.addEventListener('currententrychange', mirror);
+    // A second push of the identical public URL after Back would discard
+    // the Forward entry. Only skip that duplicate, never links or traversal.
+    if (parent === top && window.navigation) {
+      let host;
+      try {
+        if (parent.location.origin === location.origin) host = parent.navigation;
+      } catch { /* External embedding hosts own their navigation. */ }
+      const skipDuplicate = event => {
+        if (event.navigationType === 'push' && !event.userInitiated && event.cancelable
+            && event.destination.url === parent.location.href
+            && /^\/(audit|sample|deadlines)?$/.test(parent.location.pathname)) {
+          event.preventDefault();
+        }
+      };
+      host?.addEventListener('navigate', skipDuplicate);
+      window.addEventListener('pagehide', () => {
+        host?.removeEventListener('navigate', skipDuplicate);
+      }, {once:true});
+    }
   }
   function bind(root) {
     for (const link of root.querySelectorAll('a[href^="./"]')) {
