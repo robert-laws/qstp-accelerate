@@ -214,7 +214,7 @@ class ExportSessionTests(unittest.TestCase):
         from streamlit.testing.v1 import AppTest
 
         app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
-        app.query_params["view"] = "deadlines"
+        app.run().switch_page("deadlines.py")
         app.run()
         if app.radio:
             app.radio[0].set_value("Rules only").run()
@@ -241,7 +241,7 @@ class ExportSessionTests(unittest.TestCase):
         with patch.dict(os.environ, OPENAI_API_KEY="test-only"), \
                 patch("extraction.cloud_answer", side_effect=fixture) as cloud:
             app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
-            app.query_params["view"] = "deadlines"
+            app.run().switch_page("deadlines.py")
             app.run()
             app.button[0].click().run()
             self.assertEqual(cloud.call_count, 5)

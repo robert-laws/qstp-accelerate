@@ -106,12 +106,12 @@ def show_report(report, sample=False):
         return
     with st.container(key="auditFilters"):
         mode=st.segmented_control("View",["Findings","Inventory","Reviewed"],
-            default="Findings" if open_items else "Inventory",required=True,key=uid+"view",persist_state="page",label_visibility="collapsed")
+            default="Findings" if open_items else "Inventory",required=True,key=uid+"view",persist_state="session",label_visibility="collapsed")
         search,cat,lang,order=st.columns([3,2,1.35,1.65])
-        query=normalize(search.text_input("Search",placeholder="Text, title or URL",max_chars=120,key=uid+"query",persist_state="page"))
-        kind=cat.selectbox("Category",["All categories",*sorted(counts)],key=uid+"kind",persist_state="page")
-        language=lang.selectbox("Language",["All",*sorted({e.language for e in items})],key=uid+"lang",persist_state="page")
-        sort=order.selectbox("Sort by",["Priority","Category","Page"],key=uid+"sort",persist_state="page")
+        query=normalize(search.text_input("Search",placeholder="Text, title or URL",max_chars=120,key=uid+"query",persist_state="session"))
+        kind=cat.selectbox("Category",["All categories",*sorted(counts)],key=uid+"kind",persist_state="session")
+        language=lang.selectbox("Language",["All",*sorted({e.language for e in items})],key=uid+"lang",persist_state="session")
+        sort=order.selectbox("Sort by",["Priority","Category","Page"],key=uid+"sort",persist_state="session")
     visible=[(i,e) for i,e in enumerate(items) if
              (mode=="Inventory" or (mode=="Reviewed" and e.reviewed) or
               (mode=="Findings" and not e.reviewed and e.status!="Inventory"))
@@ -170,12 +170,12 @@ def show_audit(key, sample=False):
         return
     with st.container(border=True,key="auditInput"):
         raw=st.text_input("Public website URL",placeholder="https://www.example.org/visit",
-                          key="web_url",max_chars=1800,persist_state="page")
+                          key="web_url",max_chars=1800,persist_state="session")
         st.caption("Start with a public HTML page. Mizan follows links on the same site over HTTPS. Use a clean URL without query parameters.")
         with st.expander("Audit settings · pages and categories"):
-            limit=st.slider("Maximum pages",1,LIMIT,LIMIT,key="web_limit",persist_state="page")
+            limit=st.slider("Maximum pages",1,LIMIT,LIMIT,key="web_limit",persist_state="session")
             categories=st.multiselect("Information to find",list(CATEGORIES),default=list(CATEGORIES),
-                                      key="web_categories",persist_state="page")
+                                      key="web_categories",persist_state="session")
             st.caption("English and Arabic are detected automatically. This preview skips sign-in areas, documents and content loaded by JavaScript.")
         ai=False
         if key:

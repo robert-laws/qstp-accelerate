@@ -95,13 +95,13 @@ class AuditAppTests(unittest.TestCase):
     def test_live_search_review_exports(self,reader):
         reader.return_value=(sample_pages(),[])
         app=AppTest.from_file(str(ROOT/"mvp/workspace.py"))
-        app.query_params["view"]="audit"
+        app.run().switch_page("audit.py")
         app.run()
         self.assertFalse(app.exception)
-        self.assertEqual(app.pills[0].value,"Website audit")
-        header = next(el.proto.body for el in app.get("html") if 'class="mz top"' in el.proto.body)
+        self.assertFalse(app.pills)
+        header = next(el.proto.body for el in app.get("html") if 'class="mizan-nav"' in el.proto.body)
         self.assertIn('aria-label="Mizan AI home"', header)
-        self.assertIn('Back to home', header)
+        self.assertIn('data-route="audit" aria-current="page"', header)
         self.assertEqual(header.count('href="./"'), 2)
         app.text_input[0].set_value("https://www.example.org").run()
         app.button[0].click().run()
@@ -114,10 +114,30 @@ class AuditAppTests(unittest.TestCase):
         self.assertEqual(reader.call_count,1)
         self.assertFalse(app.exception)
 
+    @patch("audit_ui.crawl")
+    def test_navigation_preserves_audit_without_refetching(self, reader):
+        reader.return_value = (sample_pages(), [])
+        app = AppTest.from_file(str(ROOT / "mvp/workspace.py")).run()
+        app.switch_page("audit.py").run()
+        url = "https://www.example.org/visit"
+        app.text_input[0].set_value(url).run()
+        app.button[0].click().run()
+        app.text_input[1].set_value("40").run()
+        for page in ("sample", "deadlines", "home", "audit"):
+            app.switch_page(page + ".py").run()
+            self.assertFalse(app.exception)
+            if page != "home":
+                body = " ".join(el.proto.body for el in app.get("html"))
+                self.assertIn(f'data-route="{page}" aria-current="page"', body)
+        self.assertEqual(app.text_input[0].value, url)
+        self.assertEqual(app.text_input[1].value, "40")
+        self.assertEqual(len(app.download_button), 2)
+        reader.assert_called_once()
+
     def test_sample_deep_link(self):
         app=AppTest.from_file(str(ROOT/"mvp/workspace.py"))
-        app.query_params["view"]="sample"
+        app.run().switch_page("sample.py")
         app.run()
         self.assertFalse(app.exception)
-        self.assertEqual(app.pills[0].value,"Sample audit")
+        self.assertTrue(any('data-route="sample" aria-current="page"' in e.proto.body for e in app.get("html")))
         self.assertEqual(len(app.download_button),2)

@@ -24,16 +24,24 @@ class LandingTests(unittest.IsolatedAsyncioTestCase):
             start, body = await self.request(path, query)
             self.assertEqual(start["status"], 200)
             for tool in ["audit", "sample", "deadlines"]:
-                self.assertIn(f'href="./?view={tool}"'.encode(), body["body"])
+                self.assertIn(f'href="./{tool}"'.encode(), body["body"])
         self.streamlit.assert_not_awaited()
 
     async def test_tool_and_internal_requests_reach_streamlit(self):
         await self.request("/")
         for view in [b"audit", b"sample", b"deadlines"]:
-            await self.request("/", b"view=" + view)
+            await self.request("/" + view.decode())
         await self.request("/_stcore/health")
         await self.request("/_stcore/stream", kind="websocket")
         self.assertEqual(self.streamlit.await_count, 6)
+
+    async def test_old_bookmarks_redirect_to_their_page(self):
+        for view in [b"audit", b"sample", b"deadlines"]:
+            start, _ = await self.request("/", b"view=" + view)
+            self.assertEqual(start["status"], 307)
+            self.assertEqual(dict(start["headers"])[b"location"], b"./" + view)
+        await self.request("/", b"view=invalid")
+        self.streamlit.assert_awaited_once()
 
     async def test_only_public_assets(self):
         for path in ["/style.css", "/site.js", "/assets/mark.svg"]:

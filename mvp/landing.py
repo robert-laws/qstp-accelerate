@@ -1,7 +1,8 @@
 """Serve the same static homepage on Streamlit and GitHub Pages."""
 from pathlib import Path
 
-from starlette.responses import FileResponse, HTMLResponse, PlainTextResponse
+from starlette.requests import Request
+from starlette.responses import RedirectResponse, FileResponse, HTMLResponse, PlainTextResponse
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
@@ -24,13 +25,17 @@ class LandingPage:
     async def __call__(self, scope: Scope, receive: Receive, send: Send):
         if scope["type"] == "http" and scope["method"] in {"GET", "HEAD"}:
             path = scope["path"]
+            if path == "/":
+                legacy = Request(scope).query_params.get("view")
+                if legacy in {"audit", "sample", "deadlines"}:
+                    return await RedirectResponse("./" + legacy)(scope, receive, send)
             # The Cloud host waits for a Streamlit session before displaying /.
             # Serve the static document separately inside that session.
             if path == "/index.html":
                 # Relative links work on localhost and Community Cloud. The static
                 # GitHub Pages build keeps its absolute links to the hosted app.
                 page = (DOCS / "index.html").read_text(encoding="utf-8")
-                page = page.replace(f'href="{HOSTED_APP}?view=', 'href="./?view=')
+                page = page.replace(f'href="{HOSTED_APP}', 'href="./')
                 response = HTMLResponse(page, headers={"Cache-Control": "no-cache"})
                 return await response(scope, receive, send)
             if path in self.files:

@@ -175,7 +175,7 @@ class LunaTests(unittest.TestCase):
             "error": {"code": "project_spend_limit_exceeded", "message": "private-upstream-details"}
         })
         app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
-        app.query_params["view"] = "deadlines"
+        app.run().switch_page("deadlines.py")
         app.run()
         app.button[0].click().run()
         self.assertEqual(post.call_count, 1)
@@ -192,7 +192,7 @@ class LunaTests(unittest.TestCase):
 
         post.side_effect = answer
         app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
-        app.query_params["view"] = "deadlines"
+        app.run().switch_page("deadlines.py")
         app.run()
         self.assertEqual(app.radio[0].value, "OpenAI")
         self.assertEqual(post.call_count, 0)

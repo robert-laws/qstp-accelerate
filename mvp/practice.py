@@ -60,7 +60,7 @@ def show_practice(*, blank):
         st.caption("Copy a short, public deadline notice. Do not paste personal or confidential information.")
         title, sample, prefix = "", None, "practice_blank_"
     else:
-        title = st.selectbox("Choose an admissions example", list(SAMPLES), key="practiceChoice", persist_state="page")
+        title = st.selectbox("Choose an admissions example", list(SAMPLES), key="practiceChoice", persist_state="session")
         sample = SAMPLES[title]
         prefix = f"practice_sample{list(SAMPLES).index(title)}_"
         st.caption("Saved public excerpts · 29 December 2026. Check the school’s site for current dates. "
@@ -77,14 +77,14 @@ def show_practice(*, blank):
             if sample.url == DOHA:
                 st.caption("FS1 and FS2 have different deadlines. Switch the example above to compare them.")
         else:
-            source = st.text_input("Source name or URL (optional)", max_chars=200, key=prefix+"source", persist_state="page",
+            source = st.text_input("Source name or URL (optional)", max_chars=200, key=prefix+"source", persist_state="session",
                                    placeholder="Public admissions calendar")
-            reference = st.date_input("Approved deadline", value=None, format="DD/MM/YYYY", key=prefix+"date", persist_state="page")
+            reference = st.date_input("Approved deadline", value=None, format="DD/MM/YYYY", key=prefix+"date", persist_state="session")
             st.caption("Copy the date from an authoritative source. A URL is a label only.")
     with right, st.container(border=True, key="guideDraft"):
         st.html('<div class="mz"><h2>Text to check</h2></div>')
         text = st.text_area(sample.label if sample else "English or Arabic excerpt",
-                            value=sample.comparison if sample else "", key=prefix+"text", persist_state="page",
+                            value=sample.comparison if sample else "", key=prefix+"text", persist_state="session",
                             height=108, max_chars=1000, placeholder="Paste one deadline, including the year.")
         if sample:
             st.caption("Try changing the day in this draft, then compare again.")

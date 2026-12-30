@@ -25,7 +25,7 @@ class PracticeTests(unittest.TestCase):
 
     def test_step_between_workspaces(self):
         app = AppTest.from_file(str(ROOT / "mvp/workspace.py"))
-        app.query_params["view"] = "deadlines"
+        app.run().switch_page("deadlines.py")
         app.run()
         if app.radio:
             app.radio[0].set_value("Rules only").run()
@@ -40,14 +40,14 @@ class PracticeTests(unittest.TestCase):
             app.text_area[0].set_value("20 January 2027").run()
             self.assertFalse(app.download_button)
             app.button[0].click().run()
-            self.assertIn("Dates differ", app.get("html")[-1].proto.body)
+            self.assertIn("Dates differ", " ".join(el.proto.body for el in app.get("html")))
             app.segmented_control[0].set_value("Start fresh").run()
             self.assertIsNone(app.date_input[0].value)
             self.assertEqual(app.text_area[0].value, "")
             app.date_input[0].set_value(date(2027, 1, 22)).run()
             app.text_area[0].set_value("٢٢ يناير ٢٠٢٧").run()
             app.button[0].click().run()
-            self.assertIn("Dates match", app.get("html")[-1].proto.body)
+            self.assertIn("Dates match", " ".join(el.proto.body for el in app.get("html")))
             app.button[1].click().run()
             self.assertEqual(app.text_area[0].value, "")
             self.assertIsNone(app.date_input[0].value)

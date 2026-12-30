@@ -2,21 +2,7 @@
 // It makes no API requests and has no effect on the user's review session.
 const byId = id => document.getElementById(id);
 const all = selector => Array.from(document.querySelectorAll(selector));
-const menu = document.querySelector('.nav__toggle');
 const linkPanel = byId('links');
-function openMenu(open) {
-  menu.setAttribute('aria-expanded', String(open));
-  linkPanel.classList.toggle('open', open);
-  if(open) linkPanel.querySelector('a').focus({preventScroll:true});
-}
-menu.addEventListener('click', () => openMenu(menu.getAttribute('aria-expanded') !== 'true'));
-document.addEventListener('click', e => { if (!menu.contains(e.target)) openMenu(false) });
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape' && linkPanel.classList.contains('open')) {openMenu(false); menu.focus()}
-});
-document.addEventListener('focusin', e => {
-  if (!e.target.closest('header')) openMenu(false);
-});
 const copy = all('[data-ar]').map(node => [node, node.innerHTML]);
 let arabic = new URLSearchParams(location.search).get('lang') === 'ar';
 const say = (en,ar) => arabic ? ar : en;
@@ -87,7 +73,6 @@ function language(){
   const toggle=byId('language').querySelector('span');
   toggle.textContent=say('العربية','English');
   toggle.lang=say('ar','en');
-  menu.setAttribute('aria-label',say('Menu','القائمة'));
   linkPanel.setAttribute('aria-label',say('Main','التنقل الرئيسي'));
   byId('page-list').setAttribute('aria-label',say('Information categories','فئات المعلومات'));
   document.querySelector('.switch').setAttribute('aria-label',say('Compare facts','مقارنة المعلومات'));

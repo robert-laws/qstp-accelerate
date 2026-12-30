@@ -11,7 +11,7 @@ APP = Path(__file__).resolve().parents[1] / "mvp/workspace.py"
 class EditorTests(unittest.TestCase):
     def setUp(self):
         self.app = AppTest.from_file(str(APP))
-        self.app.query_params["view"] = "deadlines"
+        self.app.run().switch_page("deadlines.py")
         self.app.run()
         if self.app.radio:
             self.app.radio[0].set_value("Rules only").run()

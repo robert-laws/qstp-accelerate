@@ -8,9 +8,11 @@ The landing page is [docs/index.html](docs/index.html). GitHub Pages serves the 
 
 | Tool | Streamlit route | Purpose |
 |---|---|---|
-| Website audit | `?view=audit` | Read up to five public HTML pages from a starting URL. Search and filter inventory entries and export findings. |
-| Sample audit | `?view=sample` | Try the same workflow with a fictional museum and no external requests. |
-| Deadline tools | `?view=deadlines` | Review admissions against a calendar, explore saved school examples or compare a pasted date. |
+| Website audit | `/audit` | Read up to five public HTML pages from a starting URL. Search and filter inventory entries and export findings. |
+| Sample audit | `/sample` | Try the same workflow with a fictional museum and no external requests. |
+| Deadline tools | `/deadlines` | Review admissions against a calendar, explore saved school examples or compare a pasted date. |
+
+Each tool has a separate Streamlit page. Use the shared header or the browser’s Back and Forward controls to move between pages. Earlier `?view=` bookmarks redirect to the corresponding page. Reloading the app starts a fresh session.
 
 ## Local development
 
@@ -22,7 +24,7 @@ python -m unittest discover -s tests
 python -m streamlit run mvp/app.py --server.address 127.0.0.1 --server.port 8511
 ```
 
-Open [the local homepage](http://127.0.0.1:8511/). The same Streamlit server runs all three tools. Select **Back to home** or the Mizan AI logo to return to the homepage. The standalone GitHub Pages site links to [the hosted app](https://mizan-ai-demo.streamlit.app/).
+Open [the local homepage](http://127.0.0.1:8511/). The same Streamlit server runs all three tools. Select **Home** or the Mizan AI logo to return to the homepage. The standalone GitHub Pages site links to [the hosted app](https://mizan-ai-demo.streamlit.app/).
 
 ## Scope
 
