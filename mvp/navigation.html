@@ -1,16 +1,42 @@
 <script>
 (() => {
   const container = document.currentScript.parentElement;
+  // The Streamlit router records each visit in its own frame. Community
+  // Cloud also pushes that same route into the enclosing tab, even during
+  // Back. Keep the frame as the history owner, mirroring only Mizan paths.
+  function syncCloudRoutes() {
+    if (location.hostname !== 'mizan-ai-demo.streamlit.app' || parent === window
+        || window.mizanRouteCleanup) return;
+    let outer;
+    try {
+      if (parent.location.origin !== location.origin) return;
+      outer = parent.history;
+    } catch { return; }
+    const push = outer.pushState;
+    const routePath = /^\/(?:audit|sample|deadlines)?$/;
+    function mirror(state, title, url) {
+      if (url != null) {
+        const target = new URL(url, parent.location.href);
+        if (target.origin === location.origin && routePath.test(target.pathname)
+            && routePath.test(parent.location.pathname) && !target.hash) {
+          return outer.replaceState(state, title, url);
+        }
+      }
+      return push.apply(this, arguments);
+    }
+    outer.pushState = mirror;
+    window.mizanRouteCleanup = () => {
+      if (outer.pushState === mirror) outer.pushState = push;
+      delete window.mizanRouteCleanup;
+    };
+    window.addEventListener('pagehide', window.mizanRouteCleanup, {once:true});
+    window.addEventListener('pageshow', e => { if (e.persisted) syncCloudRoutes(); });
+  }
+  syncCloudRoutes();
   function bind(root) {
     for (const link of root.querySelectorAll('a[href^="./"]')) {
       link.addEventListener('click', event => {
         if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey || event.button) return;
-        const route = link.pathname.split('/').pop() || 'home';
-        const request = new CustomEvent('mizan:route', {detail:route, cancelable:true});
-        if (!window.dispatchEvent(request)) {
-          event.preventDefault();
-          return;
-        }
         const native = Array.from(document.querySelectorAll('.st-key-mizanRoutes a'))
           .find(a => a.pathname === link.pathname);
         if (!native) return;
