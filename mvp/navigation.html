@@ -1,6 +1,25 @@
 <script>
 (() => {
   const container = document.currentScript.parentElement;
+  // Community Cloud has a same-origin outer address bar. Mirror the
+  // Streamlit route there without adding a second step to browser history.
+  // This is limited to Mizan's own public deployment, never external embeds.
+  if (location.hostname === 'mizan-ai-demo.streamlit.app' && window !== parent
+      && !window.mizanHistorySync) {
+    const mirror = () => {
+      const route = location.pathname.split('/').pop();
+      if (!['', 'audit', 'sample', 'deadlines'].includes(route)) return;
+      try {
+        if (parent.location.origin !== location.origin || parent.location.pathname === '/' + route) return;
+        parent.history.replaceState(parent.history.state, '', '/' + route + location.search);
+      } catch {
+        // Cross-origin embeds retain their host's normal navigation behavior.
+      }
+    };
+    window.mizanHistorySync = true;
+    window.addEventListener('popstate', mirror);
+    window.navigation?.addEventListener('currententrychange', mirror);
+  }
   function bind(root) {
     for (const link of root.querySelectorAll('a[href^="./"]')) {
       link.addEventListener('click', event => {
