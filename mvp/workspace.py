@@ -10,6 +10,12 @@ import streamlit as st
 
 if st.query_params.get("view") not in {"audit", "sample", "deadlines"}:
     st.set_page_config(page_title="Mizan AI | Website content audits", layout="wide")
+    # Sync the public address through Streamlit's host, including after a
+    # visitor selects the logo inside the Community Cloud frame.
+    if st.query_params.get("lang") == "ar":
+        st.query_params["lang"] = "ar"
+    else:
+        st.query_params.clear()
     # Start a real Streamlit session for Community Cloud, then display the
     # same static document served by GitHub Pages, with its CSS isolated.
     st.html("""
@@ -23,6 +29,17 @@ if st.query_params.get("view") not in {"audit", "sample", "deadlines"}:
       const frame = document.createElement('iframe');
       frame.className = 'mizan-home';
       frame.title = 'Mizan AI homepage';
+      // Navigate the Streamlit frame itself. Cloud restricts top-level
+      // navigation, and only Streamlit can keep its outer address in sync.
+      frame.addEventListener('load', () => {
+        for (const link of frame.contentDocument.querySelectorAll('a[href^="./?view="]')) {
+          link.addEventListener('click', event => {
+            if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            event.preventDefault();
+            location.assign('./' + link.search);
+          });
+        }
+      });
       const arabic = new URLSearchParams(location.search).get('lang') === 'ar';
       frame.src = arabic ? './index.html?lang=ar' : './index.html';
       document.currentScript.parentElement.append(frame);
@@ -238,6 +255,10 @@ textarea{unicode-bidi:plaintext;line-height:1.5!important}
 
 view=st.pills("Tools", list(views.values()), default=views.get(route,views["audit"]),
               required=True, key="auditNav", label_visibility="collapsed", width="stretch")
+active_route = next(slug for slug, label in views.items() if label == view)
+if state.get("public_route") != active_route:
+    st.query_params["view"] = active_route
+    state.public_route = active_route
 if view!="Deadline tools":
     show_audit(key,sample=view=="Sample audit")
     st.stop()

@@ -53,13 +53,6 @@
 (() => {
   // Only fixed interface copy is inserted here. No page excerpts or server values enter this script.
   const $ = selector => document.querySelector(selector);
-  // Community Cloud wraps each app in a frame. Change the public URL too.
-  if (location.hostname === 'mizan-ai-demo.streamlit.app') {
-    document.currentScript.parentElement.querySelectorAll('.mz.top a').forEach(link => {
-      link.href = location.origin + '/';
-      link.target = '_top';
-    });
-  }
   // Keep all HTML in the template above so Streamlit can sanitize the markup separately.
   const trigger = document.currentScript.parentElement.querySelector('#mz-guide-open');
   if (!trigger) return;
