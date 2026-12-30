@@ -11,6 +11,7 @@
 !/mvp/admissions-demo.json
 !/mvp/walkthrough.html
 !/mvp/navigation.html
+!/mvp/cloud_navigation.js
 !/tests/
 !/tests/**/
 !/tests/**/*.py

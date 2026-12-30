@@ -1,24 +1,46 @@
-"""Streamlit owns route selection and browser history for all four pages."""
+"""Register separate pages and route direct visits through Streamlit."""
+from pathlib import Path
+
 import streamlit as st
 
+import audit
+import deadlines
+import home
+import sample
 from page_layout import tool_header
 
-pages = [
-    st.Page("home.py", title="Home", default=True),
-    st.Page("audit.py", title="Website audit", url_path="audit"),
-    st.Page("sample.py", title="Sample audit", url_path="sample"),
-    st.Page("deadlines.py", title="Deadline tools", url_path="deadlines"),
-]
-current = st.navigation(pages, position="hidden")
-title = f"{current.title} · Mizan AI" if current.url_path else "Mizan AI | Website content audits"
-st.set_page_config(page_title=title, layout="wide")
-# The shared site header delegates plain clicks to these native page links.
-# Streamlit can keep its session, browser history and Cloud host in sync.
+renderers = {
+    "home": home.render, "audit": audit.render,
+    "sample": sample.render, "deadlines": deadlines.render,
+}
+pages = {
+    "home": st.Page("home.py", title="Home", default=True),
+    "audit": st.Page("audit.py", title="Website audit", url_path="audit"),
+    "sample": st.Page("sample.py", title="Sample audit", url_path="sample"),
+    "deadlines": st.Page("deadlines.py", title="Deadline tools", url_path="deadlines"),
+}
+current = st.navigation(list(pages.values()), position="hidden")
+direct = current.url_path or "home"
+
+# Native page links handle standalone sessions. Community Cloud owns a
+# second, outer address bar, so a component reports its history changes.
+cloud_navigation = st.components.v2.component(
+    "mizan_navigation", js=Path(__file__).with_name("cloud_navigation.js").read_text()
+)
 st.html("<style>.st-key-mizanRoutes{display:none}</style>")
 with st.container(key="mizanRoutes"):
-    for page in pages:
+    for page in pages.values():
         st.page_link(page, label=page.title)
+    navigation = cloud_navigation(key="site_history", on_route_change=lambda: None)
 
-if current.url_path:
-    tool_header(current.url_path, current.title)
-current.run()
+requested = navigation.get("route")
+route = requested if isinstance(requested, str) and requested in pages else direct
+title = pages[route].title
+st.set_page_config(page_title="Mizan AI | Website content audits" if route == "home"
+                   else f"{title} · Mizan AI", layout="wide")
+if route != "home":
+    tool_header(route, title)
+if route == direct:
+    current.run()
+else:
+    renderers[route]()

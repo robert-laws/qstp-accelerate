@@ -248,7 +248,8 @@ class ExportSessionTests(unittest.TestCase):
             self.assertEqual(len(app.get("download_button")), 2)
             self.assertEqual([e.label for e in app.expander if e.label.startswith("Suggested wording")],
                              ["Suggested wording · B", "Suggested wording · C", "Suggested wording · D"])
-            self.assertEqual(len(app.get("bidi_component")), 3)
+            copy_buttons = [el for el in app.get("bidi_component") if el.proto.component_name == "mizan_copy"]
+            self.assertEqual(len(copy_buttons), 3)
             self.assertEqual(app.session_state["cloud_runs"], 1)
             app.button[2].click().run()
             self.assertEqual(app.session_state["confirmed"], {"E"})
