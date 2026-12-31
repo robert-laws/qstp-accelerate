@@ -147,7 +147,7 @@ if workspace != "University demo":
     show_practice(blank=workspace == "Start fresh")
     st.stop()
 
-left, right = st.columns([.35, .65], gap="large")
+left, right = st.columns([.38, .62], gap="medium")
 with left:
     with st.container(border=True, key="guideCalendar"):
         st.html(f'<div class="mz"><h2>Approved calendar</h2><small>Fictional university · {escape(reference["url"])}</small></div>')
@@ -209,7 +209,7 @@ if mode == "OpenAI":
 else:
     state.pop("cloud_facts", None)
 
-with right:
+with right, st.container(border=True, key="deadlineResults"):
     valid = (admission and scholarship and rule.term
              and all(p["text"].strip() for p in state.pages[:5]))
     if not valid:

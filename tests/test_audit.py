@@ -134,6 +134,20 @@ class AuditAppTests(unittest.TestCase):
         self.assertEqual(len(app.download_button), 2)
         reader.assert_called_once()
 
+    @patch("audit_ui.crawl")
+    def test_scope_matches_settings_before_audit(self, reader):
+        app = AppTest.from_file(str(ROOT / "mvp/workspace.py")).run()
+        app.switch_page("audit.py").run()
+        app.slider[0].set_value(1)
+        app.multiselect[0].set_value(["Fees"]).run()
+        self.assertFalse(app.exception)
+        panel = next(el.proto.body for el in app.get("html") if "scope-count" in el.proto.body
+                     and not el.proto.unsafe_allow_javascript)
+        self.assertIn("Up to 1 page · 1 category", panel)
+        self.assertEqual(panel.count('class="excluded"'), 7)
+        self.assertEqual(panel.count('class="included"'), 1)
+        reader.assert_not_called()
+
     def test_sample_deep_link(self):
         app=AppTest.from_file(str(ROOT/"mvp/workspace.py"))
         app.run().switch_page("sample.py")

@@ -11,6 +11,7 @@
 !/mvp/admissions-demo.json
 !/mvp/walkthrough.html
 !/mvp/navigation.html
+!/mvp/tools.css
 !/tests/
 !/tests/**/
 !/tests/**/*.py
@@ -52,3 +53,8 @@
 **/*.local.*
 **/*.pem
 **/*.key
+
+# Only this public theme file may be published from Streamlit settings.
+!/.streamlit/
+/.streamlit/*
+!/.streamlit/config.toml

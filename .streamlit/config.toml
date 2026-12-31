@@ -1,0 +1,8 @@
+# Shared public theme. Keep credentials in Streamlit secrets.
+[theme]
+base = "light"
+primaryColor = "#006e63"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#edf6f4"
+textColor = "#102f3c"
+linkColor = "#006e63"
