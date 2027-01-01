@@ -73,6 +73,8 @@ function language(){
   const toggle=byId('language').querySelector('span');
   toggle.textContent=say('العربية','English');
   toggle.lang=say('ar','en');
+  const reviewLink=byId('pitch-review');
+  if(reviewLink)reviewLink.search=say('','?lang=ar');
   linkPanel.setAttribute('aria-label',say('Main','التنقل الرئيسي'));
   byId('page-list').setAttribute('aria-label',say('Information categories','فئات المعلومات'));
   document.querySelector('.switch').setAttribute('aria-label',say('Compare facts','مقارنة المعلومات'));

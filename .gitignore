@@ -20,6 +20,11 @@
 !/docs/
 !/docs/**/
 !/docs/index.html
+!/docs/review/index.html
+!/docs/review/pitch-deck.pdf
+!/docs/review/reviewer-guide.pdf
+!/docs/review/executive-brief.pdf
+!/docs/review/mizan-review.zip
 !/docs/.nojekyll
 !/docs/**/*.css
 !/docs/**/*.js
