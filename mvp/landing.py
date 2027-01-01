@@ -6,7 +6,7 @@ from starlette.responses import RedirectResponse, FileResponse, HTMLResponse, Pl
 from starlette.types import ASGIApp, Receive, Scope, Send
 
 DOCS = Path(__file__).resolve().parent.parent / "docs"
-HOSTED_APP = "https://mizan-ai-demo.streamlit.app/"
+HOSTED_APP = "https://mizan-ai-demo-rk5o.onrender.com/"
 ASSET_TYPES = {".js", ".css", ".svg", ".jpg", ".woff2"}
 
 

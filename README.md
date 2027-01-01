@@ -24,7 +24,7 @@ python -m unittest discover -s tests
 python -m streamlit run mvp/app.py --server.address 127.0.0.1 --server.port 8511
 ```
 
-Open [the local homepage](http://127.0.0.1:8511/). The same Streamlit server runs all three tools. Select **Home** or the Mizan AI logo to return to the homepage. The standalone GitHub Pages site links to [the hosted app](https://mizan-ai-demo.streamlit.app/).
+Open [the local homepage](http://127.0.0.1:8511/). The same Streamlit server runs all three tools. Select **Home** or the Mizan AI logo to return to the homepage. The standalone GitHub Pages site links to [the hosted app](https://mizan-ai-demo-rk5o.onrender.com/).
 
 ## Scope
 
