@@ -1,14 +1,19 @@
 // The document links and cover work even when scripts are disabled.
 const $ = selector => document.querySelector(selector);
 const slides = [
-  ['Mizan AI audits websites in Arabic and English. A library calendar and homepage disagree about a holiday closure.', 'تدقيق المواقع بالعربية والإنجليزية. تقويم مكتبة وصفحتها الرئيسية يعرضان معلومات متضاربة عن الإغلاق.'],
-  ['Enter a URL to search content on up to five public pages. AI comparison of up to 24 passages is optional.', 'أدخل رابطًا لفهرسة خمس صفحات عامة كحد أقصى، مع خيار مقارنة ما يصل إلى ٢٤ مقطعًا بالذكاء الاصطناعي.'],
-  ['The fictional museum lists QAR 50 in English and QAR 40 in Arabic. An editor checks the approved price.', 'يعرض المتحف الافتراضي سعرين، ٥٠ ريالًا بالإنجليزية و٤٠ ريالًا بالعربية. يتحقق المحرّر من السعر المعتمد.'],
-  ['Qatar University test. Four passages out of 17 entries showed two payment schedules. Both appeared in both languages.', 'في اختبار صفحات جامعة قطر ظهرت ساعات مختلفة لدفع الرسوم في أربعة مقاطع من بين ١٧ نتيجة. ورد الجدولان باللغتين.'],
-  ['Lusail University test. Five of six flags were the same footer. The audit missed dynamically loaded Arabic. A Chrome extension is planned.', 'في اختبار جامعة لوسيل تكررت التذييلات في خمسة من ستة تنبيهات. لم يلتقط التدقيق العربية المحمّلة لاحقًا. نخطط لتطوير إضافة لمتصفح كروم.'],
-  ['University web teams in Qatar are the first prospective buyers. Banks and public agencies could follow.', 'فرق مواقع الجامعات في قطر هي أول فئة مستهدفة، تليها البنوك والجهات الحكومية.'],
-  ['Five subscriptions at a proposed annual price of USD 5,000 to 15,000 would yield USD 25,000 to 75,000 a year. Pricing remains untested.', 'قد تدرّ خمسة اشتراكات إيرادات سنوية بين ٢٥ و٧٥ ألف دولار أمريكي. الأسعار مقترحة ولم تُختبر بعد.'],
-  ['Robert Laws seeks a university pilot in Doha to measure staff time, missed changes and false alarms, then test willingness to pay.', 'يسعى روبرت لوز إلى تجربة مع جامعة في الدوحة لقياس وقت العمل والتعديلات الفائتة والإنذارات الخاطئة ومدى الاستعداد للدفع.']
+  ['Mizan AI finds where a website disagrees with itself, in Arabic and English. The Arabic word for balance forms a scale, tilted by two ticket prices, QAR 50 in English and QAR 40 in Arabic.', 'يكشف ميزان المعلومات المتضاربة داخل الموقع الواحد بالعربية والإنجليزية. تشكّل كلمة ميزان كفّتين مائلتين بين سعرين، ٥٠ ريالًا بالإنجليزية و٤٠ ريالًا بالعربية.'],
+  ['The homepage said open. The library was closed. One holiday at Georgetown University in Qatar, the library calendar was right and the homepage was wrong.', 'ذكرت الصفحة الرئيسية أن المكتبة مفتوحة، لكنها كانت مغلقة. في إحدى العطل كان تقويم مكتبة جامعة جورجتاون في قطر صحيحًا وصفحتها الرئيسية خاطئة.'],
+  ['A fictional university moves its admissions deadline from 1 to 15 March. Exact search finds only the scholarship date, which should stay. Mizan reports the three pages that need an edit.', 'جامعة افتراضية تؤجل موعد القبول من ١ إلى ١٥ مارس. لا يجد البحث الحرفي سوى موعد المنح الذي يجب أن يبقى كما هو. يحدد ميزان الصفحات الثلاث التي تحتاج إلى تعديل.'],
+  ['The working web app. Mizan lists the facts on each page, flags possible conflicts and leaves the decision to an editor. It never edits the site. Museum data is fictional.', 'تطبيق الويب الحالي. يجمع ميزان المعلومات من الصفحات وينبّه إلى التضارب المحتمل، ثم يترك القرار للمحرّر ولا يعدّل الموقع. بيانات المتحف افتراضية.'],
+  ['Qatar University test. One page lists two sets of payment hours for the same building, in both languages. Mizan found 17 entries and the optional AI flagged four. No error is confirmed.', 'اختبار صفحات جامعة قطر. تعرض صفحة واحدة جدولين مختلفين لساعات الدفع في المبنى نفسه وباللغتين. من بين ١٧ نتيجة نبّه الذكاء الاصطناعي الاختياري إلى أربع، ولم يتأكد أي خطأ.'],
+  ['Lusail University test. Five public pages held 86 entries. Six flags came down to two questions for an editor, one repeated passage and one past deadline.', 'اختبار صفحات جامعة لوسيل. احتوت خمس صفحات عامة على ٨٦ نتيجة. تلخصت ستة تنبيهات في سؤالين للمحرّر، عن نص متكرر وموعد انقضى.'],
+  ['What works today, and the four limits that set the plan. Grouped repeats, a Chrome extension, scheduled audits and publishing integrations are planned and unbuilt.', 'ما يعمل اليوم، وأربعة قيود تحدد الخطة المقبلة. تجميع النصوص المتكررة وإضافة متصفح كروم والتدقيق المجدول والربط بأنظمة النشر خطط لم تُنفَّذ بعد.'],
+  ['Site search, translation review, Siteimprove Policy, FactRift and Markup AI each answer a different question. Mizan still has to prove that editors work faster and miss no more changes than today.', 'لكل من بحث الموقع ومراجعة الترجمة وأدوات Siteimprove Policy وFactRift وMarkup AI سؤال مختلف. ما زال على ميزان أن يثبت أن المحرّرين يعملون أسرع دون زيادة في التعديلات الفائتة.'],
+  ['Universities in Qatar come first, about 27 institutions with more than 500 programs. The goal is five paying institutions. There are no customers today. Banks and public agencies could follow.', 'البداية من جامعات قطر، نحو ٢٧ مؤسسة وأكثر من ٥٠٠ برنامج. الهدف خمس مؤسسات مشتركة، ولا يوجد عملاء حاليًا. قد تليها البنوك والجهات الحكومية.'],
+  ['Three sales steps, from a pilot review to a paid second review and an annual subscription. Five institutions at USD 5,000 to 15,000 would yield USD 25,000 to 75,000 a year. There is no revenue yet and the price is untested.', 'ثلاث خطوات للبيع، مراجعة تجريبية ثم مراجعة ثانية مدفوعة ثم اشتراك سنوي. قد تدرّ خمسة اشتراكات بين ٢٥ و٧٥ ألف دولار أمريكي سنويًا. لا توجد إيرادات بعد، ولم يُختبر السعر.'],
+  ['Robert Laws, sole founder. 18 years at Georgetown University in Qatar, two library platform redesigns and a QSTP AI Week panel in 2024. Now leads web and application development at UNLV Libraries.', 'روبرت لوز، المؤسس الوحيد. ١٨ عامًا في جامعة جورجتاون في قطر، وإعادة تصميم منصتين للمكتبة، ومشاركة في جلسة ضمن أسبوع الذكاء الاصطناعي في واحة قطر للعلوم والتكنولوجيا عام ٢٠٢٤. يقود الآن تطوير الويب والتطبيقات في مكتبات جامعة نيفادا، لاس فيغاس.'],
+  ['Proposed pilot. Two editors each complete one update by hand and one with Mizan, counting staff minutes, missed changes and false alarms. A paid review follows only if work is faster with no added misses. No partner has been agreed.', 'تجربة مقترحة. ينجز كل من محرّرَين تحديثًا يدويًا وآخر باستخدام ميزان، مع قياس وقت العمل والتعديلات الفائتة والإنذارات الخاطئة. تُقترح مراجعة مدفوعة فقط إذا كان العمل أسرع دون زيادة في التعديلات الفائتة. لم يُتفق مع أي شريك بعد.'],
+  ['Robert Laws asks QSTP for three introductions in Doha, to a web director, an Arabic editor and a budget owner. The scale is level and both tickets read 50 Qatari riyals.', 'يطلب روبرت لوز من واحة قطر للعلوم والتكنولوجيا تعريفه بثلاثة أشخاص في الدوحة، مدير مواقع ومحرّر للعربية ومسؤول ميزانية. الميزان متوازن الآن، والسعر في البطاقتين ٥٠ ريالًا قطريًا.']
 ];
 const viewer = $('#viewer');
 const preview = $('#preview');
@@ -27,7 +32,7 @@ function showSlide(position) {
   image.src = '../assets/review/slide-' + (index + 1) + '.jpg';
   link.href = 'pitch-deck.pdf#page=' + (index + 1);
   $('#counter').textContent = ar
-    ? 'الشريحة ' + (index + 1).toLocaleString('ar-EG') + ' من ٨'
+    ? 'الشريحة ' + (index + 1).toLocaleString('ar-EG') + ' من ' + slides.length.toLocaleString('ar-EG')
     : 'Slide ' + (index + 1) + ' of ' + slides.length;
 }
 
